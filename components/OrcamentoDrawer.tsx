@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useDragControls, useReducedMotion } from "framer-motion";
 import { CONTATOS, waLink } from "@/lib/config";
-import { evento } from "@/lib/analytics";
+import { CHAVE_ULTIMO_WHATS, evento } from "@/lib/analytics";
 import { limpar, mudarQtd, qtdDe, remover, somar, useOrcamento, MAXQ, PASSO } from "@/lib/orcamento";
 import WhatsIcon from "./WhatsIcon";
 import { blocos, rotulo } from "@/data/blocos";
@@ -122,13 +122,16 @@ export default function OrcamentoDrawer() {
       `${f.get("email") ? `\nEmail: ${f.get("email")}` : ""}` +
       `${f.get("mensagem") ? `\n\n*OBSERVAÇÕES*\n${f.get("mensagem")}` : ""}`;
     // abre já no clique (se esperar a animação, o navegador bloqueia a janela)
-    window.open(waLink(texto, dest.whats), "_blank", "noopener,noreferrer");
+    const link = waLink(texto, dest.whats);
+    window.open(link, "_blank", "noopener,noreferrer");
+    try { sessionStorage.setItem(CHAVE_ULTIMO_WHATS, link); } catch { /* sem storage */ }
     evento("generate_lead", { origem: "orcamento", pecas: total, itens: itens.length, contato: dest.nome });
     setStatus("ok");
     const btn = (e.nativeEvent as SubmitEvent).submitter;
     if (!reduz) setBurst({ k: Date.now(), x: btn ? btn.offsetWidth / 2 : 160 });
     depois(900, () => setEnviado(true));
-    depois(2600, () => { limpar(); setEnviado(false); setStatus("idle"); setTel(""); setAberto(false); });
+    // depois da animação, vai para a página de confirmação (também conta como conversão no Google Ads)
+    depois(2600, () => { limpar(); setEnviado(false); setStatus("idle"); setTel(""); setAberto(false); window.location.assign("/obrigado"); });
   }
 
   return (

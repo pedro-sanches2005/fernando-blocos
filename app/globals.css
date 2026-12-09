@@ -658,3 +658,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .r-col button.r-link{all:unset;cursor:pointer;color:var(--muted);font-size:.98rem;width:fit-content;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
 .r-col button.r-link:hover{color:var(--ink);border-color:var(--clay)}
 .r-col button.r-link:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+
+/* ===== PÁGINA /obrigado ===== */
+.obrigado{text-align:center;display:grid;justify-items:center;padding-bottom:80px}
+.ob-check{display:grid;place-items:center;width:84px;height:84px;margin:10px 0 18px;border-radius:50%;background:var(--zap);color:#fff;
+  font-size:2.6rem;font-weight:700;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.obrigado .lg-resumo{max-width:520px}
+.ob-acoes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.ob-zap{--fill:#116632;background:var(--zap)}

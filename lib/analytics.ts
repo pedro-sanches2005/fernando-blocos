@@ -34,3 +34,6 @@ var s=c==='aceito'?'granted':'denied';
 gtag('consent','default',{ad_storage:s,analytics_storage:s,ad_user_data:s,ad_personalization:s,wait_for_update:500});
 gtag('set','ads_data_redaction',s!=='granted');
 gtag('js',new Date());gtag('config','${id}');`;
+
+// Link do último orçamento enviado (para reabrir o WhatsApp na página /obrigado).
+export const CHAVE_ULTIMO_WHATS = "fernando-ultimo-whats";
