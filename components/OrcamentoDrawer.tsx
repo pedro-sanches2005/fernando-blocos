@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useDragControls, useReducedMotion } from "framer-motion";
 import { CONTATOS, waLink } from "@/lib/config";
+import { evento } from "@/lib/analytics";
 import { limpar, mudarQtd, qtdDe, remover, somar, useOrcamento, MAXQ, PASSO } from "@/lib/orcamento";
 import WhatsIcon from "./WhatsIcon";
 import { blocos, rotulo } from "@/data/blocos";
@@ -122,6 +123,7 @@ export default function OrcamentoDrawer() {
       `${f.get("mensagem") ? `\n\n*OBSERVAÇÕES*\n${f.get("mensagem")}` : ""}`;
     // abre já no clique (se esperar a animação, o navegador bloqueia a janela)
     window.open(waLink(texto, dest.whats), "_blank", "noopener,noreferrer");
+    evento("generate_lead", { origem: "orcamento", pecas: total, itens: itens.length, contato: dest.nome });
     setStatus("ok");
     const btn = (e.nativeEvent as SubmitEvent).submitter;
     if (!reduz) setBurst({ k: Date.now(), x: btn ? btn.offsetWidth / 2 : 160 });

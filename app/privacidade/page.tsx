@@ -7,7 +7,7 @@ export const metadata: Metadata = { alternates: { canonical: "/privacidade" }, t
 
 export default function Privacidade() {
   return (
-    <Legal titulo="Política de Privacidade" resumo="Em poucas palavras: este site não tem cadastro, não usa cookies de rastreamento e não guarda seus dados em servidor. O que você preenche no orçamento vai direto para o nosso WhatsApp, e usamos só para responder o seu pedido.">
+    <Legal titulo="Política de Privacidade" resumo="Em poucas palavras: este site não tem cadastro e não guarda seus dados em servidor. O que você preenche no orçamento vai direto para o nosso WhatsApp, e usamos só para responder o seu pedido. Cookies do Google, para medir visitas e anúncios, só são gravados se você aceitar.">
       <h2>1. Quem cuida dos seus dados</h2>
       <p>O controlador dos dados pessoais tratados neste site é <Identificacao />. Para qualquer assunto sobre seus dados, fale com a gente pelos canais abaixo:</p>
       <CanalContato />
@@ -25,21 +25,24 @@ export default function Privacidade() {
           <tr><td>Blocos e quantidades</td><td>Montar o orçamento.</td></tr>
         </tbody>
       </table>
-      <p>A base legal é a execução de procedimentos preliminares a um contrato, a seu pedido (art. 7º, V, da LGPD). Depois da compra, alguns dados também são mantidos para cumprir obrigações legais, como as fiscais (art. 7º, II). Não pedimos CPF, documentos nem dados sensíveis pelo site.</p>
+      <p>A base legal é a execução de procedimentos preliminares a um contrato, a seu pedido (art. 7º, V, da LGPD). Os cookies de medição e publicidade (item 4) dependem do seu consentimento (art. 7º, I). Depois da compra, alguns dados também são mantidos para cumprir obrigações legais, como as fiscais (art. 7º, II). Não pedimos CPF, documentos nem dados sensíveis pelo site.</p>
 
       <h2>3. Como os dados chegam até nós</h2>
       <p>O formulário do orçamento <strong>não envia nada para um servidor nosso</strong>. Ao tocar em “Enviar pelo WhatsApp”, o seu próprio aparelho monta a mensagem e abre o WhatsApp. É você quem confirma o envio. A partir daí, a conversa segue as regras do WhatsApp (Meta), que tem a própria política de privacidade.</p>
 
-      <h2>4. Cookies e armazenamento no navegador</h2>
-      <p>Este site <strong>não usa cookies</strong>, nem ferramentas de análise, publicidade ou rastreamento (como Google Analytics ou Pixel do Facebook). Usamos apenas o armazenamento local do seu navegador (localStorage) para duas coisas estritamente necessárias:</p>
+      <h2 id="cookies">4. Cookies e armazenamento no navegador</h2>
+      <p><strong>Necessários (sempre ativos).</strong> Usamos o armazenamento local do seu navegador (localStorage) para:</p>
       <ul>
         <li>guardar os blocos do seu orçamento enquanto você navega;</li>
-        <li>lembrar que você já viu o aviso de privacidade.</li>
+        <li>lembrar a sua escolha sobre os cookies.</li>
       </ul>
       <p>Isso fica só no seu aparelho. Você pode apagar a qualquer momento em “Esvaziar orçamento” ou limpando os dados do site nas configurações do navegador.</p>
+      <p><strong>Medição e anúncios (só com o seu consentimento).</strong> Usamos a tag do Google (Google Analytics e Google Ads) para saber quantas pessoas visitam o site, de onde vêm e se os nossos anúncios funcionam, por exemplo quantas pessoas clicaram no WhatsApp ou enviaram um orçamento depois de ver um anúncio. Esses cookies só são gravados se você tocar em <strong>“Aceitar”</strong> no aviso de cookies.</p>
+      <p>Se você recusar, ou enquanto não escolher, o Google não grava cookies no seu aparelho e recebe apenas sinais básicos e sem identificação (como o tipo de navegador e se houve uma visita), sem dados como nome, telefone ou endereço. O conteúdo do seu orçamento nunca é enviado ao Google.</p>
+      <p>Você pode mudar de ideia a qualquer momento em <strong>“Preferências de cookies”</strong>, no rodapé do site. Saiba como o Google usa os dados em <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener noreferrer">policies.google.com</a>.</p>
 
       <h2>5. Com quem compartilhamos</h2>
-      <p>Não vendemos nem alugamos dados pessoais. Eles só são usados pela nossa equipe de atendimento e entrega. O site fica hospedado na Vercel Inc., nos Estados Unidos. Como todo serviço de hospedagem, ela pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, para segurança e funcionamento do site.</p>
+      <p>Não vendemos nem alugamos dados pessoais. Eles só são usados pela nossa equipe de atendimento e entrega. Se você aceitar os cookies, o Google LLC (nos Estados Unidos) recebe os dados de navegação descritos no item 4, para medição e anúncios. O site fica hospedado na Vercel Inc., nos Estados Unidos. Como todo serviço de hospedagem, ela pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, para segurança e funcionamento do site.</p>
 
       <h2>6. Por quanto tempo guardamos</h2>
       <p>Pelo tempo necessário para responder o orçamento e concluir a venda e a entrega, e depois pelo prazo que a lei exigir (por exemplo, documentos fiscais). Quando não forem mais necessários, os dados são apagados.</p>

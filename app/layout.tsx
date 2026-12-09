@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter, Fraunces } from "next/font/google";
 import "./globals.css";
+import Script from "next/script";
 import AvisoCookies from "@/components/AvisoCookies";
-import { CONTATOS, EMPRESA, FIXO, SITE_URL } from "@/lib/config";
+import Medicao from "@/components/Medicao";
+import { CONTATOS, EMPRESA, FIXO, GOOGLE_TAG, SITE_URL } from "@/lib/config";
+import { scriptConsentimento } from "@/lib/analytics";
 
 const display = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
@@ -51,6 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#conteudo" className="pular">Pular para o conteúdo</a>
         {children}
         <AvisoCookies />
+        <Medicao />
+        {/* Tag do Google: começa sem cookies (modo de consentimento) e só grava depois do "Aceitar" */}
+        <Script id="gtag-consentimento" strategy="afterInteractive">{scriptConsentimento(GOOGLE_TAG)}</Script>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG}`} strategy="afterInteractive" />
       </body>
     </html>
   );

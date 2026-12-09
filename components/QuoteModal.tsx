@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { waLink } from "@/lib/config";
+import { evento } from "@/lib/analytics";
 import WhatsIcon from "./WhatsIcon";
 
 const maskPhone = (v: string) => {
@@ -33,6 +34,7 @@ export default function QuoteModal({ open, onClose, bloco, detalhe }: { open: bo
       `*MEUS DADOS*\nNome: ${f.get("nome")}\nEmail: ${f.get("email")}\nTelefone: ${f.get("telefone")}\n\n` +
       `*MENSAGEM*\n${f.get("mensagem")}`;
     window.open(waLink(texto), "_blank", "noopener,noreferrer");
+    evento("generate_lead", { origem: "bloco", bloco });
     setSent(true);
     setTimeout(() => { setSent(false); onClose(); }, 1800);
   }

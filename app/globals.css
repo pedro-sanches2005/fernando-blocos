@@ -650,3 +650,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .vg-acoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .vg-acoes .btn{padding:12px 20px;font-size:1rem}
 .vg-zap{--fill:#116632;background:var(--zap)!important}
+
+/* ===== AVISO DE COOKIES: ACEITAR / RECUSAR ===== */
+.aviso-botoes{display:flex;gap:8px;flex:none}
+.aviso .btn.ghost{border:2px solid var(--ink)}
+@media(max-width:520px){.aviso-botoes{width:100%}.aviso-botoes .btn{flex:1}}
+.r-col button.r-link{all:unset;cursor:pointer;color:var(--muted);font-size:.98rem;width:fit-content;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.r-col button.r-link:hover{color:var(--ink);border-color:var(--clay)}
+.r-col button.r-link:focus-visible{outline:3px solid var(--clay);outline-offset:3px}

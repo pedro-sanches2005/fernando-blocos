@@ -20,12 +20,15 @@ export const INFO = {
 // ⚠ PREENCHA razão social, CNPJ e email. Enquanto estiverem vazios, não aparecem no site.
 export const EMPRESA = {
   nome: "Fernando Blocos",
-  razaoSocial: "", // ex.: "Fernando Blocos Comércio de Materiais Ltda."
+  razaoSocial: "Fernando Blocos Comércio de Materiais Ltda.", // ex.: "Fernando Blocos Comércio de Materiais Ltda."
   cnpj: "",        // ex.: "00.000.000/0001-00"
   email: "contato@fernandoblocos.com.br", // email para pedidos e para pedidos de dados pessoais (LGPD)
   cidade: "Itu/SP",
 };
-export const ATUALIZADO = "25 de novembro de 2026"; // data da última revisão das páginas legais
+export const ATUALIZADO = "8 de dezembro de 2026"; // data da última revisão das páginas legais
+
+// Tag do Google (mede visitas e conversões dos anúncios). Só grava cookies depois que a pessoa aceita.
+export const GOOGLE_TAG = "G-Q722ZS5XM9";
 
 // Endereço oficial do site (o domínio sem "www" redireciona para este).
 export const SITE_URL = "https://www.fernandoblocos.com.br";

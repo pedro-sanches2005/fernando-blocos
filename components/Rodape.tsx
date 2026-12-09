@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CONTATOS, EMPRESA, FIXO, INFO, waLink } from "@/lib/config";
+import BotaoCookies from "./BotaoCookies";
 
 const LINKS = [
   { href: "/#linha", t: "Catálogo de blocos" },
@@ -46,6 +47,7 @@ export default function Rodape() {
           <Link href="/privacidade">Política de privacidade</Link>
           <Link href="/termos">Termos de uso</Link>
           <Link href="/trocas">Trocas, devoluções e reembolso</Link>
+          <BotaoCookies />
         </nav>
       </div>
       <div className="r-base">
